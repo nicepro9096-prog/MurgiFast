@@ -1,0 +1,34 @@
+plugins {
+    id "java-library"
+    id "base.base-conventions"
+    id "dev.architectury.loom-no-remap"
+    id "me.modmuss50.mod-publish-plugin"
+}
+
+loom {
+    mixin {
+        useLegacyMixinAp = false
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+}
+
+def releaseVersion = project.version.toString().split('\\+')[0]
+
+publishMods {
+    type = STABLE
+    displayName = rootProject.name + ' ' + releaseVersion
+    changelog = file("../CHANGELOG.md").text
+    dryRun = project.maven_version.contains("SNAPSHOT")
+
+    github {
+        accessToken = providers.gradleProperty("github.murgiboost_publishing_token")
+        repository = "MurgiClient/MurgiBoost"
+        changelog = "**Changelog**\n" + file("../CHANGELOG.md").text
+        commitish = project.git_branch
+        tagName = 'v' + releaseVersion
+        allowEmptyFiles = true
+    }
+}

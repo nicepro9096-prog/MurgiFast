@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "id": "immediatelyfast",
-  "version": "${version}",
-  "name": "ImmediatelyFast",
-  "description": "Speed up and optimize immediate mode rendering in Minecraft",
+  "id": "murgiboost",
+  "version": "1.0.0",
+  "name": "MurgiBoost",
+  "description": "Ultra-aggressive client FPS, rendering batcher, and low-end PC optimization mod by Murgi Client.",
   "authors": [
     {
-      "name": "RK_01",
+      "name": "Murgi Client",
       "contact": {
-        "homepage": "https://github.com/RaphiMC"
+        "homepage": "https://github.com/MurgiClient"
       }
     }
   ],
   "contact": {
-    "homepage": "https://github.com/RaphiMC/ImmediatelyFast",
-    "sources": "https://github.com/RaphiMC/ImmediatelyFast",
-    "issues": "https://github.com/RaphiMC/ImmediatelyFast/issues"
+    "homepage": "https://github.com/MurgiClient/MurgiBoost",
+    "sources": "https://github.com/MurgiClient/MurgiBoost",
+    "issues": "https://github.com/MurgiClient/MurgiBoost/issues"
   },
   "license": "LGPL-3.0-or-later",
-  "icon": "assets/immediatelyfast/icon.png",
+  "icon": "assets/murgiboost/icon.png",
   "environment": "client",
   "mixins": [
-    "immediatelyfast-common.mixins.json",
-    "immediatelyfast-fabric.mixins.json"
+    "murgiboost-common.mixins.json",
+    "murgiboost-fabric.mixins.json"
   ],
-  "accessWidener": "immediatelyfast.classtweaker",
+  "accessWidener": "murgiboost.classtweaker",
   "depends": {
     "java": ">=25",
     "minecraft": "26.3.x",
@@ -33,13 +33,13 @@
   "custom": {
     "modmenu": {
       "links": {
-        "modmenu.discord": "https://raphimc.net/discord",
-        "modmenu.donate": "https://raphimc.net/donate",
-        "modmenu.kofi": "https://ko-fi.com/rk_01",
-        "modmenu.github_releases": "https://github.com/RaphiMC/ImmediatelyFast/releases",
-        "modmenu.modrinth": "https://modrinth.com/mod/immediatelyfast",
-        "modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/immediatelyfast"
+        "modmenu.github_releases": "https://github.com/MurgiClient/MurgiBoost/releases",
+        "modmenu.modrinth": "https://modrinth.com/mod/murgiboost",
+        "modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/murgiboost"
       }
     }
-  }
+  },
+  "provides": [
+    "immediatelyfast"
+  ]
 }

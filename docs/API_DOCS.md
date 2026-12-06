@@ -1,16 +1,19 @@
 # Developer API documentation
 
-## Including ImmediatelyFast using Gradle
-To use ImmediatelyFast with Gradle you can use the Modrinth maven server:
-```groovy
-repositories {
-    maven { url "https://api.modrinth.com/maven" }
-}
+## Main class
 
+The public entry point is `net.murgiclient.murgiboost.MurgiBoost`. It exposes the loaded `MurgiBoostConfig`, runtime configuration, version, and sign-text cache.
+
+The historical `net.raphimc.immediatelyfast.ImmediatelyFast` class remains as a small deprecated forwarding facade so integrations compiled against the old entry point can continue to initialize safely. It does not create a second mod, logger, or config file.
+
+## Gradle integration
+
+MurgiBoost is built as a normal Fabric or NeoForge mod. For local development, depend on the platform jar produced by this repository:
+
+```groovy
 dependencies {
-    modImplementation("maven.modrinth:immediatelyfast:x.x.x") // Get latest version from modrinth
+    modImplementation files("fabric/build/libs/MurgiBoost-1.0.0-fabric.jar")
 }
 ```
 
-## Main Class
-The main class is ``net.raphimc.immediatelyfast.ImmediatelyFast``. It holds the currently loaded config, runtime config and the version of the mod.
+The runtime mod id is `murgiboost`. Fabric metadata also provides the compatibility alias `immediatelyfast`.

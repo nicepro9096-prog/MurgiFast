@@ -1,0 +1,43 @@
+/*
+ * This file is part of MurgiBoost - https://github.com/MurgiClient/MurgiBoost
+ * Copyright (C) 2023-2026 Murgi Client and contributors
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package net.murgiclient.murgiboost.injection.mixins.avoid_redundant_framebuffer_switching;
+
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.mojang.renderpearl.backend.opengl.GlConst;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
+import net.murgiclient.murgiboost.MurgiBoost;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlCommandEncoder")
+public abstract class MixinGlCommandEncoder {
+
+    @WrapWithCondition(method = "submitRenderPass", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_glBindFramebuffer(II)V"))
+    private boolean dontUnbindFramebuffer(final int target, final int framebuffer) {
+        return !MurgiBoost.runtimeConfig.avoid_redundant_framebuffer_switching;
+    }
+
+    // https://github.com/MurgiClient/MurgiBoost/issues/351
+    @Inject(method = "presentTexture", at = @At("HEAD"))
+    private void unbindFramebufferBeforePresenting(final CallbackInfo ci) {
+        GlStateManager._glBindFramebuffer(GlConst.GL_FRAMEBUFFER, 0);
+    }
+
+}

@@ -1,5 +1,5 @@
 plugins {
-    id "immediatelyfast.platform-conventions"
+    id "murgiboost.platform-conventions"
 }
 
 loom {
@@ -26,4 +26,9 @@ processResources {
     filesMatching("META-INF/neoforge.mods.toml") {
         expand("version": projectVersion)
     }
+}
+
+// Keep the release artifact name stable for NeoForge users.
+tasks.named("jar") {
+    archiveFileName = "MurgiBoost-1.0.0-neoforge.jar"
 }

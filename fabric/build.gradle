@@ -1,5 +1,5 @@
 plugins {
-    id "immediatelyfast.platform-conventions"
+    id "murgiboost.platform-conventions"
 }
 
 dependencies {
@@ -13,4 +13,9 @@ processResources {
     filesMatching("fabric.mod.json") {
         expand("version": projectVersion)
     }
+}
+
+// Keep the release artifact name stable for modpack users and CI uploads.
+tasks.named("jar") {
+    archiveFileName = "MurgiBoost-1.0.0-fabric.jar"
 }

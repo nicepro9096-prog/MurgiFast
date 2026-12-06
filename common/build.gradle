@@ -1,9 +1,9 @@
 plugins {
-    id "immediatelyfast.base-conventions"
+    id "murgiboost.base-conventions"
 }
 
 loom {
-    accessWidenerPath = file("src/main/resources/immediatelyfast.classtweaker")
+    accessWidenerPath = file("src/main/resources/murgiboost.classtweaker")
 }
 
 dependencies {
