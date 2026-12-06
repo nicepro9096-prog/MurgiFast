@@ -1,0 +1,16 @@
+plugins {
+    id "me.modmuss50.mod-publish-plugin"
+}
+
+publishMods {
+    file = jar.archiveFile
+    version = project.version + '-' + loom.platform.get().id()
+    modLoaders.add(loom.platform.get().id())
+    if (project.name == "fabric") {
+        modLoaders.add("quilt")
+    }
+
+    github {
+        parent project(":common").tasks.named("publishGithub")
+    }
+}

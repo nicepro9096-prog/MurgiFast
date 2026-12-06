@@ -1,30 +1,30 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
 license = "LGPL-3.0-or-later"
-issueTrackerURL = "https://github.com/RaphiMC/ImmediatelyFast/issues"
+issueTrackerURL = "https://github.com/MurgiClient/MurgiBoost/issues"
 
 [[mods]]
-modId = "immediatelyfast"
-version = "${version}"
-displayName = "ImmediatelyFast"
-description = "Speed up and optimize immediate mode rendering in Minecraft"
-authors = "RK_01"
-iconFile = "assets/immediatelyfast/icon.png"
-bannerFile = "assets/immediatelyfast/icon.png"
-displayURL = "https://github.com/RaphiMC/ImmediatelyFast"
+modId = "murgiboost"
+version = "1.0.0"
+displayName = "MurgiBoost"
+description = "Ultra-aggressive client FPS, rendering batcher, and low-end PC optimization mod by Murgi Client."
+authors = "Murgi Client"
+iconFile = "assets/murgiboost/icon.png"
+bannerFile = "assets/murgiboost/icon.png"
+displayURL = "https://github.com/MurgiClient/MurgiBoost"
 
 [[mixins]]
-config = "immediatelyfast-common.mixins.json"
+config = "murgiboost-common.mixins.json"
 
 [[mixins]]
-config = "immediatelyfast-neoforge.mixins.json"
+config = "murgiboost-neoforge.mixins.json"
 
-[[dependencies.immediatelyfast]]
+[[dependencies.murgiboost]]
 modId = "minecraft"
 versionRange = "[26.3.0]"
 side = "CLIENT"
 
-[[dependencies.immediatelyfast]]
+[[dependencies.murgiboost]]
 modId = "neoforge"
 versionRange = "[26.3.0.0,26.4.0.0)"
 side = "CLIENT"
